@@ -1,14 +1,14 @@
 import pg from 'pg';
-import dotenv from 'dotenv';
 
-dotenv.config();
 const { Pool } = pg;
 
+if (!process.env.DATABASE_URL) {
+    throw new Error('Falta DATABASE_URL antes de crear el Pool');
+}
+
 const pool = new Pool({
-    conectionString: process.env.DATABASE_URL,
-    ssl: {
-        rejectUnauthorized: false,
-    },
+    connectionString: process.env.DATABASE_URL,
+    ssl: { rejectUnauthorized: false },
 });
 
 export default pool;

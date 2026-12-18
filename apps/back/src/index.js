@@ -1,37 +1,19 @@
 //creamos el servidor en express
-import {Router} from 'express';
-import pool from './config/db.js';
+import 'dotenv/config';
 import express from 'express';
+import routes from './routes/index.js';
 
-//constantes
-const router = Router();
-const app = express()
+const app = express();
+const PORT = process.env.PORT || 4000;
 
-//Puerto de ejecucion de el servidor
-const PORT = 4000
+app.use(express.json());
+app.use('/api', routes);
 
-app.get('/', (req, res) => {
-    res.send("Bienvenido a nuestra API");
+app.use((err, req, res, next) => {
+    console.error(err);
+    res.status(500).json({ ok: false, error: 'Error interno del servidor' });
 });
 
-app.listen(PORT, () => console.log(`http://localhost:${PORT}`));
-
-//Prueba de la BD
-
-router.get('/productos', async (req, res, next) => {
-    try {
-        const result = await pool.query(
-            'SELECT * FROM productos WHERE activo = TRUE ORDER BY id DESC'
-        );
-        res.json({
-            ok: true,
-            total: result.rowCount,
-            data: result.rows,
-        });
-    } catch (err) {
-        next(err);
-    }
+app.listen(PORT, () => {
+    console.log(`Hydra API escuchando en http://localhost:${PORT}`);
 });
-
-export default router;
-
