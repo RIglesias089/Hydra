@@ -1,53 +1,143 @@
-:root {
-  --text: #000000;
-  --text-h: #000000;
-  --bg: #FFFCF8;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
-
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
-  --inter: Inter, system-ui, 'Segoe UI', Roboto, sans-serif;
-
-  font: 18px/145% var(--inter);
-  letter-spacing: 0.18px;
-  color-scheme: light;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
-}
-
-@media (prefers-color-scheme: dark) {
   :root {
-    --bg: #FFFCF8;
     --text: #000000;
     --text-h: #000000;
+    --bg: #FFFCF8;
     --code-bg: #f4f3ec;
-    --border: #e5e7eb;
     --accent: #aa3bff;
     --accent-bg: rgba(170, 59, 255, 0.1);
     --accent-border: rgba(170, 59, 255, 0.5);
     --social-bg: rgba(244, 243, 236, 0.5);
     --shadow:
       rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+
+    --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
+    --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
+    --mono: ui-monospace, Consolas, monospace;
+    --inter: Inter, system-ui, 'Segoe UI', Roboto, sans-serif;
+
+    /*Elements color*/
+    --btn-bg: #F4DCE0;
+    --btn-bg-hover: #d0b9bd;
+    --link-bg: #f4dce061;
+    /*End elements*/
+
+    font: 18px/145% var(--inter);
+    letter-spacing: 0.18px;
+    color-scheme: light;
+    color: var(--text);
+    background: var(--bg);
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+
+    @media (max-width: 1024px) {
+      font-size: 16px;
+    }
   }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #FFFCF8;
+      --text: #000000;
+      --text-h: #000000;
+      --code-bg: #f4f3ec;
+      --border: #e5e7eb;
+      --accent: #aa3bff;
+      --accent-bg: rgba(170, 59, 255, 0.1);
+      --accent-border: rgba(170, 59, 255, 0.5);
+      --social-bg: rgba(244, 243, 236, 0.5);
+      --shadow:
+        rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+    }
+  }
+
+  body {
+    margin: 0;
+    color: var(--text);
+    background: var(--bg);
+  }
+
+/* Navbar Styles */
+  .navbar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  height: 72px;
+  box-sizing: border-box;
+  border-bottom: 1px solid black;
 }
 
-body {
-  margin: 0;
+.Hydra-name {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 26px;
+  font-weight: bold;
+  min-width: 89px;
+  padding: 0 12px;
+  height: 48px;
+  box-sizing: border-box;
+}
+
+.navbar-links {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  width: 70%;
+  height: 48px;
+  padding: 0 12px;
+  box-sizing: border-box;
+}
+
+a {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
   color: var(--text);
-  background: var(--bg);
+  padding: 0.5rem;  
+  white-space: nowrap;
+}
+
+.link:hover{
+  background-color: var(--link-bg);
+  border-radius: 14px;
+
+}
+
+.navbar-buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  width: 20%;
+  height: 48px;
+  padding: 0 12px;
+  box-sizing: border-box;
+}
+
+.purchase-button{
+  display: flex;
+  width: 114px;
+  height: 42px;
+  justify-content: center;
+  align-items: center;
+  border-radius: 14px;
+  border: 1px solid #e7d2d5;
+  background-color: var(--btn-bg);
+}
+
+.purchase-button:hover{
+  background-color: var(--btn-bg-hover);
+}
+
+.cart-icon{
+  display: flex;
+  height: 25.5px;
+  width: auto;
 }
