@@ -5,7 +5,10 @@ function navbar(){
     return(
         <nav>
             <div className="navbar">
-                <div className="Hydra-name">Hydra</div>
+                <div className="Hydra">
+                <label className="Hydra-name" >Hydra</label>
+                <a href="#" className='about' >About Us</a>
+                </div>
                 <div className="navbar-links">
                     <a href="#" className='link'>Termos</a>
                     <a href="#" className='link'>Uniformes</a>

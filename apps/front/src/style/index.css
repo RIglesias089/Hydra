@@ -69,6 +69,16 @@
   box-sizing: border-box;
   border-bottom: 1px solid black;
 }
+.Hydra{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 26px;
+  min-width: 89px;
+  padding: 12px;
+  height: 48px;
+  box-sizing: border-box;
+}
 
 .Hydra-name {
   display: flex;
@@ -88,7 +98,7 @@
   align-items: center;
   gap: 8px;
   font-size: 14px;
-  width: 70%;
+  width: 65%;
   height: 48px;
   padding: 0 12px;
   box-sizing: border-box;
@@ -103,7 +113,32 @@ a {
   white-space: nowrap;
 }
 
+.link{
+  display: flex;
+  justify-content: center;
+  font-size: 14px;
+}
+
 .link:hover{
+  background-color: var(--link-bg);
+  border-radius: 14px;
+
+}
+
+.about{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 16px;
+  min-width: 89px;
+  padding: 0 12px;
+  height: 48px;
+  box-sizing: border-box;
+
+
+}
+
+.about:hover{
   background-color: var(--link-bg);
   border-radius: 14px;
 
