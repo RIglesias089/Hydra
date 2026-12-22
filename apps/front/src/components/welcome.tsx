@@ -1,7 +1,7 @@
 function Welcome() {
     return(
         <div className="">
-            <h1>TEST</h1>
+            <h1 className="counter">TEST</h1>
         </div>
     )
 }
