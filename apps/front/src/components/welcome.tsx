@@ -1,8 +1,11 @@
 function Welcome() {
     return(
-        <div className="">
-            <h1 className="counter">TEST</h1>
-        </div>
+        <main>
+            <div className='welcome-container'>
+
+
+            </div>
+        </main>
     )
 }
 
