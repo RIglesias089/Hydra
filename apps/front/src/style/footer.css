@@ -1,5 +1,5 @@
 .hydra-footer {
-  width: 100%;
+
   background-color: #211e1a;
   color: #e6e2dc;
   font-family: var(--inter, system-ui, -apple-system, sans-serif);
@@ -9,7 +9,7 @@
 .hydra-footer__inner {
   max-width: 1360px;
   margin: 0 auto;
-  padding: 56px 48px 36px;
+  padding: 24px 48px 16px;
   box-sizing: border-box;
 }
 
@@ -37,7 +37,7 @@
 }
 
 .hydra-footer__tagline {
-  margin: 12px 0 0;
+  margin: 6px 0 0;
   font-size: 14px;
   line-height: 1.5;
   color: rgba(230, 226, 220, 0.72);
@@ -50,7 +50,7 @@
 }
 
 .hydra-footer__heading {
-  margin: 0 0 14px;
+  margin: 0 0 8px;
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.08em;
@@ -64,7 +64,7 @@
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 4px;
 }
 
 .hydra-footer__list a {
@@ -85,7 +85,7 @@
 .hydra-footer__divider {
   border: 0;
   border-top: 1px solid rgba(230, 226, 220, 0.16);
-  margin: 56px 0 24px;
+  margin: 20px 0 12px;
 }
 
 .hydra-footer__bottom {
