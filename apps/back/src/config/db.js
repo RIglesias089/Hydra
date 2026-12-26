@@ -7,12 +7,16 @@ if (!process.env.DATABASE_URL) {
 }
 
 const connectionString = process.env.DATABASE_URL;
-const requiresSsl =
-    connectionString.includes('sslmode=') || connectionString.includes('neon.tech');
+const connectionUrl = new URL(connectionString);
+const sslMode = connectionUrl.searchParams.get('sslmode');
+const isNeonHost = connectionUrl.hostname.endsWith('.neon.tech');
+const ssl = sslMode === 'disable'
+    ? false
+    : (sslMode || isNeonHost ? { rejectUnauthorized: true } : false);
 
 const pool = new Pool({
     connectionString,
-    ssl: requiresSsl ? { rejectUnauthorized: false } : false,
+    ssl,
     max: 10,
     idleTimeoutMillis: 30000,
     connectionTimeoutMillis: 10000,

@@ -41,10 +41,14 @@ app.use((req, res) => {
 
 app.use((err, req, res, next) => {
     console.error(err);
-    const status = err.message === 'Origen no permitido por CORS' ? 403 : 500;
+    const status = err.message === 'Origen no permitido por CORS'
+        ? 403
+        : (Number.isInteger(err.statusCode) && err.statusCode >= 400 && err.statusCode < 500
+            ? err.statusCode
+            : 500);
     res.status(status).json({
         ok: false,
-        error: status === 403 ? err.message : 'Error interno del servidor',
+        error: status < 500 ? err.message : 'Error interno del servidor',
     });
 });
 
