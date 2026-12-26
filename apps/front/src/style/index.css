@@ -60,7 +60,11 @@
   }
 
 /* Navbar Styles */
-  .navbar {
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -68,7 +72,15 @@
   width: 100%;
   height: 72px;
   box-sizing: border-box;
+  background-color: var(--bg);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
 }
+
+/* Compensa el alto del navbar para que el hero no quede tapado */
+main {
+  padding-top: 72px;
+}
+
 .Hydra{
   display: flex;
   justify-content: center;
