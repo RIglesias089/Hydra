@@ -32,6 +32,12 @@ const RESENAS_MOCK: Resena[] = [
     comentario:
       '“No se derrama en la mochila y la boquilla es súper práctica entre pacientes.”',
   },
+    {
+    id: 5,
+    producto: 'hjbuhvhu FreeSip',
+    comentario:
+      '“No se derrama en la mochila y la boquilla es súper práctica entre pacientes.”',
+  },
 ];
 
 function Reviews() {
