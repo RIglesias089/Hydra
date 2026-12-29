@@ -6,7 +6,7 @@ function navbar(){
         <nav>
             <div className="navbar">
                 <div className="Hydra">
-                <label className="Hydra-name"><a href='/welcome'>Hydra</a></label>
+                <label className="Hydra-name"><a href='/'>Hydra</a></label>
                 <a href="#" className='about' >About Us</a>
                 </div>
                 <div className="navbar-links">

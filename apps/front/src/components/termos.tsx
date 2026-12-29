@@ -2,6 +2,8 @@ import { useMemo, useState } from 'react';
 import '../style/termos.css';
 import Demo from '../assets/images/Gemini_Generated_Image.jpeg';
 import Notfound from './notfound.tsx';
+import { Link } from 'react-router-dom';
+
 interface Termo {
     id: number;
     marca: string;
@@ -140,7 +142,7 @@ function Termos() {
             <header className="termos-hero">
                 <div className="termos-hero-inner">
                     <nav className="termos-breadcrumb" aria-label="Ruta de navegación">
-                        <a href="/">Inicio</a>
+                        <Link to="/">Inicio</Link>
                         <span aria-hidden="true">/</span>
                         <span>Catálogos</span>
                         <span aria-hidden="true">/</span>

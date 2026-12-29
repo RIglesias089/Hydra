@@ -21,7 +21,7 @@ createRoot(document.getElementById('root')!).render(
     <BrowserRouter>
       <Navbar />
       <Routes>
-        <Route path="/welcome"
+        <Route path="/"
         element={
           <>
           <Welcome />
