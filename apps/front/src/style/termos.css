@@ -1,0 +1,451 @@
+.termos-page {
+    background-color: var(--bg, #fffcf8);
+    min-height: 100vh;
+    font-family: var(--inter, system-ui, sans-serif);
+    color: #141212;
+}
+
+.termos-hero {
+    background-color: #f7e4e8;
+    width: 100%;
+    scroll-margin-top: 88px;
+}
+
+.termos-hero-inner {
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 96px 24px 32px;
+    box-sizing: border-box;
+}
+
+.termo-color-wrapper {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.termo-color-dots {
+    display: inline-flex;
+    align-items: center;
+}
+
+.termo-color-dots .termo-color-dot+.termo-color-dot {
+    margin-left: -4px;
+}
+
+.termo-color-tooltip {
+    position: absolute;
+    left: 0;
+    bottom: calc(100% + 8px);
+    z-index: 20;
+    padding: 5px 10px;
+    border-radius: 8px;
+    background-color: #1b1414;
+    color: #fffcf8;
+    font-size: 11px;
+    font-weight: 500;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(4px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16);
+    transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.termo-color-wrapper:hover .termo-color-tooltip,
+.termo-color-wrapper:focus-within .termo-color-tooltip {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+.termos-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: #6b5f62;
+    margin-bottom: 12px;
+}
+
+.termos-breadcrumb a {
+    padding: 0;
+    color: #3a3133;
+    text-decoration: none;
+}
+
+.termos-breadcrumb a:hover {
+    text-decoration: underline;
+}
+
+.termos-hero-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+}
+
+.termos-title {
+    margin: 0;
+    font-size: clamp(36px, 4.5vw, 56px);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    color: #111111;
+}
+
+.termos-index {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: #2c2627;
+}
+
+.termos-subtitle {
+    margin: 12px 0 0;
+    font-size: 15px;
+    font-weight: 400;
+    color: #5c5355;
+}
+
+.termos-main {
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 18px 24px 64px;
+    box-sizing: border-box;
+}
+
+.termos-subnav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 18px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+}
+
+.termos-subnav-link {
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #4c4644;
+    background-color: #f3efe9;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.termos-subnav-link:hover {
+    background-color: #e8e1d8;
+}
+
+.termos-subnav-link.is-active {
+    background-color: #1b1414;
+    color: #fffcf8;
+}
+
+.termos-filters-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding-bottom: 18px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid #eae4dc;
+}
+
+.termos-filters-left {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.termos-search-box {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+
+.termos-search-input {
+    width: 230px;
+    padding: 7px 30px 7px 12px;
+    font-family: inherit;
+    font-size: 12px;
+    color: #1a1818;
+    background-color: #ffffff;
+    border: 1px solid #ded7ce;
+    border-radius: 10px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.termos-search-input::placeholder {
+    color: #8c8480;
+}
+
+.termos-search-input:focus {
+    border-color: #d89aa8;
+    box-shadow: 0 0 0 3px rgba(231, 140, 168, 0.18);
+}
+
+.termos-search-clear {
+    position: absolute;
+    right: 8px;
+    border: none;
+    background: transparent;
+    color: #6b6460;
+    font-size: 14px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0 2px;
+}
+
+.termos-search-clear:hover {
+    color: #1a1818;
+}
+
+.termos-filter-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #1a1818;
+    margin-right: 4px;
+}
+
+.termos-select,
+.termos-chip-btn {
+    padding: 7px 12px;
+    font-family: inherit;
+    font-size: 12px;
+    color: #2a2727;
+    background-color: #ffffff;
+    border: 1px solid #ded7ce;
+    border-radius: 10px;
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.termos-select:hover,
+.termos-select:focus,
+.termos-chip-btn:hover {
+    border-color: #b7aba0;
+}
+
+.termos-chip-btn.is-active {
+    background-color: #f6dbe1;
+    border-color: #d89aa8;
+    color: #3a1922;
+    font-weight: 600;
+}
+
+.termos-clear-btn {
+    padding: 7px 12px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    color: #5c2734;
+    background-color: transparent;
+    border: 1px dashed #d49ba8;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.termos-clear-btn:hover {
+    background-color: #fbecee;
+}
+
+.termos-count {
+    font-size: 12px;
+    color: #6b6460;
+}
+
+.termos-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    justify-content: start;
+}
+
+.termo-card {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #e9e3db;
+    border-radius: 14px;
+    overflow: hidden;
+    background-color: #ffffff;
+    text-align: left;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.termo-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.06);
+}
+
+.termo-media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    background-color: #e8d8c5;
+    overflow: hidden;
+}
+
+.termo-badge--limited {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 2;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: #F4DCE0;
+    color: #2b0f18;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px none,
+        0 0 16px #d6bcc0;
+    animation: limited-pulse 2.2s ease-in-out infinite;
+}
+
+.termo-badge--limited::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 65%;
+    height: 100%;
+    background: linear-gradient(90deg,
+            transparent,
+            rgba(255, 255, 255, 0.8),
+            transparent);
+    transform: skewX(-22deg);
+    animation: limited-shine 2.8s ease-in-out infinite;
+}
+
+@keyframes limited-shine {
+    0% {
+        left: -120%;
+    }
+
+    55%,
+    100% {
+        left: 160%;
+    }
+}
+
+@keyframes limited-pulse {
+
+    0%,
+    100% {
+        box-shadow: 0 0 0 1px none,
+            0 0 12px rgba(231, 140, 168, 0.55);
+    }
+
+    50% {
+        box-shadow: 0 0 0 1px none,
+            0 0 22px rgba(231, 140, 168, 0.95);
+    }
+}
+
+.termo-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.termo-body {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 16px 18px 18px;
+}
+
+.termo-oz {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: #6b6460;
+}
+
+.termo-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+}
+
+.termo-name {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    color: #111111;
+}
+
+.termo-price {
+    font-size: 16px;
+    font-weight: 600;
+    color: #111111;
+    white-space: nowrap;
+}
+
+.termo-bottom-row {
+    margin-top: 2px;
+    align-items: center;
+}
+
+.termo-color {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    color: #5c5552;
+}
+
+.termo-color-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.termo-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0;
+    font-size: 12px;
+    font-weight: 600;
+    color: #1a1818;
+    text-decoration: none;
+}
+
+.termo-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+
+@media (max-width: 1024px) {
+    .termos-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 680px) {
+    .termos-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .termos-search-box,
+    .termos-search-input {
+        width: 100%;
+    }
+}
