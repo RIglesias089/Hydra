@@ -1,72 +1,10 @@
 import { useMemo, useState } from 'react';
 import '../style/termos.css';
-import Demo from '../assets/images/Gemini_Generated_Image.jpeg';
 import Notfound from './notfound.tsx';
 import { Link } from 'react-router-dom';
+import { TERMOS_MOCK } from '../data/termos';
+ 
 
-interface Termo {
-    id: number;
-    marca: string;
-    nombre: string;
-    capacidadOz: number;
-    color: string[];
-    colorHex: string[];
-    precio: number;
-    edicionLimitada: boolean;
-    imagen: string;
-    alt: string;
-}
-
-const TERMOS_MOCK: Termo[] = [
-    {
-        id: 1,
-        marca: 'Stanley',
-        nombre: 'Stanley Quencher H2.0',
-        capacidadOz: 40,
-        color: ['Rosa cuarzo'],
-        colorHex: ['#cfa5a8'],
-        precio: 1450,
-        edicionLimitada: true,
-        imagen: Demo,
-        alt: 'Stanley Quencher H2.0 Rosa cuarzo',
-    },
-    {
-        id: 2,
-        marca: 'Owala',
-        nombre: 'Owala FreeSip',
-        capacidadOz: 24,
-        color: ['Crema'],
-        colorHex: ['#d9ccb2'],
-        precio: 1190,
-        edicionLimitada: false,
-        imagen: Demo,
-        alt: 'Owala FreeSip Crema',
-    },
-    {
-        id: 3,
-        marca: 'Stanley',
-        nombre: 'Stanley IceFlow Flip Straw',
-        capacidadOz: 30,
-        color: ['Azul glaciar'],
-        colorHex: ['#9cb7c9'],
-        precio: 1320,
-        edicionLimitada: true,
-        imagen: Demo,
-        alt: 'Stanley IceFlow Azul glaciar',
-    },
-    {
-        id: 4,
-        marca: 'Owala',
-        nombre: 'Owala IceNugget Chicken',
-        capacidadOz: 20,
-        color: ['Azul Bonito', 'Verde raroso'],
-        colorHex: ['#0b456b', '#256b0b'],
-        precio: 500,
-        edicionLimitada: true,
-        imagen: Demo,
-        alt: 'Owala IceNugget Chicken',
-    },
-];
 
 const normalizarTexto = (texto: string) =>
     texto
@@ -251,7 +189,7 @@ function Termos() {
                 </div>
 
                 {filtrados.length === 0 ? (
-                    <Notfound limpiarFiltros={limpiarFiltros}/>
+                    <Notfound limpiarFiltros={limpiarFiltros} />
                 ) : (
                     <div className="termos-grid">
                         {filtrados.map((item) => {
@@ -260,49 +198,51 @@ function Termos() {
                                 .filter(Boolean);
 
                             return (
-                                <article key={item.id} className="termo-card">
-                                    <div className="termo-media">
-                                        {item.edicionLimitada && (
-                                            <span className="termo-badge termo-badge--limited">
-                                                Limitado
-                                            </span>
-                                        )}
-                                        <img
-                                            src={item.imagen}
-                                            alt={item.alt}
-                                            className="termo-image"
-                                        />
-                                    </div>
-
-                                    <div className="termo-body">
-                                        <span className="termo-oz">{item.capacidadOz} OZ</span>
-                                        <div className="termo-row">
-                                            <h3 className="termo-name">{item.nombre}</h3>
-                                            <span className="termo-price">
-                                                {formatPrecio(item.precio)}
-                                            </span>
-                                        </div>
-                                        <div className="termo-row termo-bottom-row">
-                                            <div className="termo-color-wrapper">
-                                                <span className="termo-color-dots">
-                                                    {item.colorHex.map((hex, index) => (
-                                                        <span
-                                                            key={`${item.id}-${hex}-${index}`}
-                                                            className="termo-color-dot"
-                                                            style={{ backgroundColor: hex }}
-                                                        />
-                                                    ))}
+                                    <Link key={item.id} to={`/products/${item.id}`} className="termo-card">
+                                        <div className="termo-media">
+                                            {item.edicionLimitada && (
+                                                <span className="termo-badge termo-badge--limited">
+                                                    Limitado
                                                 </span>
-                                                <span className="termo-color-tooltip" role="tooltip">
-                                                    {etiquetasColor.length > 0 ? etiquetasColor.join(' / ') : 'Multicolor'}
+                                            )}
+                                            <img
+                                                src={item.imagen}
+                                                alt={item.alt}
+                                                className="termo-image"
+                                            />
+                                        </div>
+
+                                        <div className="termo-body">
+                                            <span className="termo-oz">{item.capacidadOz} OZ</span>
+                                            <div className="termo-row">
+                                                <h3 className="termo-name">{item.nombre}</h3>
+                                                <span className="termo-price">
+                                                    {formatPrecio(item.precio)}
                                                 </span>
                                             </div>
-                                            <a href={`#termo-${item.id}`} className="termo-link">
-                                                Ver producto <span aria-hidden="true">↗</span>
-                                            </a>
+                                            <div className="termo-row termo-bottom-row">
+                                                <div className="termo-color-wrapper">
+                                                    <span className="termo-color-dots">
+                                                        {item.colorHex.map((hex, index) => (
+                                                            <span
+                                                                key={`${item.id}-${hex}-${index}`}
+                                                                className="termo-color-dot"
+                                                                style={{ backgroundColor: hex }}
+                                                            />
+                                                        ))}
+                                                    </span>
+                                                    <span className="termo-color-tooltip" role="tooltip">
+                                                        {etiquetasColor.length > 0 ? etiquetasColor.join(' / ') : 'Multicolor'}
+                                                    </span>
+                                                </div>
+
+                                                <Link to={`/products/${item.id}`} className="termo-link">
+                                                    Ver producto <span aria-hidden="true">↗</span>
+                                                </Link>
+                                            </div>
                                         </div>
-                                    </div>
-                                </article>
+                                    </Link>
+            
                             );
                         })}
                     </div>
