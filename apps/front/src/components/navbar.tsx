@@ -6,11 +6,11 @@ function navbar(){
         <nav>
             <div className="navbar">
                 <div className="Hydra">
-                <label className="Hydra-name" >Hydra</label>
+                <label className="Hydra-name"><a href='/welcome'>Hydra</a></label>
                 <a href="#" className='about' >About Us</a>
                 </div>
                 <div className="navbar-links">
-                    <a href="#" className='link'>Termos</a>
+                    <a href="/termos" className='link'>Termos</a>
                     <a href="#" className='link'>Uniformes</a>
                     <a href="#" className='link'>Estetoscopios</a>
                 </div>
