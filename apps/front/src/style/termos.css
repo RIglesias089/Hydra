@@ -278,6 +278,12 @@
     background-color: #ffffff;
     text-align: left;
     transition: transform 0.25s ease, box-shadow 0.25s ease;
+    
+    padding: 0;
+    align-items: stretch;
+    white-space: normal;
+    color: inherit;
+    text-decoration: none;
 }
 
 .termo-card:hover {
