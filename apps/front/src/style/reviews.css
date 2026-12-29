@@ -1,0 +1,124 @@
+.reviews-section {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 40px 24px 56px;
+  box-sizing: border-box;
+  border-top: 1px solid #ebe6df;
+}
+
+.reviews-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.reviews-heading {
+  margin: 0;
+  font-family: var(--inter, system-ui, sans-serif);
+  font-size: clamp(28px, 3vw, 36px);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: #000000;
+}
+
+.reviews-header-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.reviews-subtitle {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 400;
+  color: #4a4543;
+}
+
+.reviews-controls {
+  display: flex;
+  gap: 6px;
+}
+
+.reviews-controls button {
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid #dfd8cf;
+  border-radius: 999px;
+  background-color: #fffcf8;
+  color: #1b1414;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.reviews-controls button:hover {
+  background-color: #f3efe9;
+  border-color: #c8bfb4;
+}
+
+.reviews-track {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none; /* Firefox */
+
+  /* Espacio para que el hover y la sombra no se recorten */
+  padding: 12px 16px 28px;
+  margin: -12px -16px -28px;
+}
+
+.reviews-track::-webkit-scrollbar {
+  display: none; /* Chrome / Safari */
+}
+
+.review-card {
+  flex: 0 0 calc((100% - 32px) / 3); /* 3 tarjetas visibles en escritorio */
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px 24px;
+  border-radius: 12px;
+  background-color: #EFE8DF;
+  box-sizing: border-box;
+  text-align: left;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+}
+
+.review-card:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+}
+
+.review-product {
+  margin: 0;
+  font-family: var(--inter, system-ui, sans-serif);
+  font-size: 16px;
+  font-weight: 500;
+  color: #000000;
+}
+
+.review-text {
+  margin: 0;
+  font-family: var(--inter, system-ui, sans-serif);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #55504d;
+}
+
+@media (max-width: 900px) {
+  .review-card {
+    flex: 0 0 85%;
+  }
+}

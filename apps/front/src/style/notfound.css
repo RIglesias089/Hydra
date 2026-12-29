@@ -1,0 +1,40 @@
+.empty {
+    padding: 36px 24px;
+    border: 1px dashed #dfd7cd;
+    border-radius: 14px;
+    text-align: center;
+    background-color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+}
+
+.empty p {
+    margin: 0;
+    font-size: 14px;
+    color: #5c5552;
+}
+
+.empty-image{
+    max-width: 250px;
+}
+
+
+.clear-btn {
+    padding: 7px 12px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    color: #5c2734;
+    background-color: transparent;
+    border: 1px dashed #d49ba8;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.clear-btn:hover {
+    background-color: #fbecee;
+}
