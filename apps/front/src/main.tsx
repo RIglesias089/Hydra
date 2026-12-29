@@ -1,18 +1,38 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import './style/index.css'
-import App from './components/welcome.tsx'
+/*Varaibles para ventana de inicio */
+import Welcome from './components/welcome.tsx'
 import Navbar from './components/navbar.tsx'
 import Footer from './components/footer.tsx'
 import Especiality from './components/especiality.tsx'
 import Reviews from './components/reviews.tsx'
+/*FIN Varaibles para ventana de inicio */
+
+/* <App />
+    <Especiality />
+    <Reviews />
+*/
+import Termos from './components/termos.tsx'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <Navbar />
-    <App />
-    <Especiality />
-    <Reviews />
+    <BrowserRouter>
+      <Navbar />
+      <Routes>
+        <Route path="/welcome"
+        element={
+          <>
+          <Welcome />
+          <Especiality />
+          <Reviews />
+          </>
+        }/>
+        <Route path='/termos' element={<Termos />}/>
+        
+      </Routes>
+    </BrowserRouter>
     <Footer />
   </StrictMode>
 )
