@@ -1,5 +1,7 @@
 import '../style/especiality.css';
 import Demo from '../assets/images/Gemini_Generated_Image.jpeg';
+import { Link } from 'react-router-dom'
+
 
 
 //ESTOS ARREGLOS SOLO SON DE APOYO VISUAL
@@ -10,7 +12,7 @@ const especialidades = [
     titulo: 'Termos',
     imagen: Demo,
     alt: 'Termo Stanley rosa',
-    href: '#termos',
+    href: '/termos',
   },
   {
     numero: '02',
@@ -43,30 +45,24 @@ function Especiality() {
       </div>
 
       <div className="especiality-container">
-        {especialidades.map((item) => (
-          <a key={item.numero} href={item.href} className="especiality-card">
-            <div className="especiality-media">
-              <img
-                src={item.imagen}
-                alt={item.alt}
-                className="especiality-image"
-              />
-            </div>
-
-            <div className="especiality-body">
-              <span className="especiality-meta">
-                {item.numero} / {item.subtitulo}
-              </span>
-              <div className="especiality-title-row">
-                <h3 className="especiality-title">{item.titulo}</h3>
-                <span className="especiality-arrow" aria-hidden="true">
-                  ↗
-                </span>
-              </div>
-            </div>
-          </a>
-        ))}
+  {especialidades.map((item) => (
+    <Link key={item.numero} to={item.href} className="especiality-card">
+      <div className="especiality-media">
+        <img src={item.imagen} alt={item.alt} className="especiality-image" />
       </div>
+
+      <div className="especiality-body">
+        <span className="especiality-meta">
+          {item.numero} / {item.subtitulo}
+        </span>
+        <div className="especiality-title-row">
+          <h3 className="especiality-title">{item.titulo}</h3>
+          <span className="especiality-arrow" aria-hidden="true">↗</span>
+        </div>
+      </div>
+    </Link>
+  ))}
+</div>
     </section>
   );
 }
