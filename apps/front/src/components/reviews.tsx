@@ -1,47 +1,28 @@
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import '../style/reviews.css';
-
-interface Resena {
-  id: number;
-  producto: string;
-  comentario: string;
-}
-
-const RESENAS_MOCK: Resena[] = [
-  {
-    id: 1,
-    producto: 'Stanley Quencher H2.0',
-    comentario:
-      '“Lo llevo al trabajo y el hielo me dura todo el día. El asa hace que sea fácil de cargar.”',
-  },
-  {
-    id: 2,
-    producto: 'FIGS Catarina',
-    comentario:
-      '“La tela es suave y cómoda durante todo el turno. Si estás entre dos tallas, revisa la guía.”',
-  },
-  {
-    id: 3,
-    producto: 'Littmann Classic III',
-    comentario:
-      '“El sonido es claro y las olivas son cómodas. Me ha funcionado muy bien en consulta.”',
-  },
-  {
-    id: 4,
-    producto: 'Owala FreeSip',
-    comentario:
-      '“No se derrama en la mochila y la boquilla es súper práctica entre pacientes.”',
-  },
-    {
-    id: 5,
-    producto: 'hjbuhvhu FreeSip',
-    comentario:
-      '“No se derrama en la mochila y la boquilla es súper práctica entre pacientes.”',
-  },
-];
+import { listarResenas, type ApiResena } from '../api';
 
 function Reviews() {
   const trackRef = useRef<HTMLDivElement | null>(null);
+  const [resenas, setResenas] = useState<ApiResena[]>([]);
+  const [cargando, setCargando] = useState(true);
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    const controller = new AbortController();
+    listarResenas(controller.signal)
+      .then(setResenas)
+      .catch((cause: unknown) => {
+        if (!controller.signal.aborted) {
+          setError(cause instanceof Error ? cause.message : 'Error desconocido');
+        }
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setCargando(false);
+      });
+
+    return () => controller.abort();
+  }, []);
 
   const scrollByCard = (direction: number) => {
     if (!trackRef.current) return;
@@ -82,12 +63,21 @@ function Reviews() {
       </div>
 
       <div className="reviews-track" ref={trackRef}>
-        {RESENAS_MOCK.map((item) => (
-          <article key={item.id} className="review-card">
-            <h3 className="review-product">{item.producto}</h3>
-            <p className="review-text">{item.comentario}</p>
-          </article>
-        ))}
+        {error ? (
+          <p role="alert">No se pudieron cargar las reseñas: {error}</p>
+        ) : cargando ? (
+          <p role="status">Cargando reseñas...</p>
+        ) : resenas.length === 0 ? (
+          <p>Aún no hay reseñas aprobadas.</p>
+        ) : (
+          resenas.map((item) => (
+            <article key={item.id} className="review-card">
+              <h3 className="review-product">{item.objetivo_nombre}</h3>
+              <p className="review-text">{item.comentario}</p>
+              <p className="review-text">Calificación: {item.calificacion}/5</p>
+            </article>
+          ))
+        )}
       </div>
     </section>
   );
