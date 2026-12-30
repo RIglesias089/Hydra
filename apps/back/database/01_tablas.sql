@@ -1,5 +1,4 @@
--- Esquema de referencia para PostgreSQL/Neon.
-
+-- Tabla base de productos
 CREATE TABLE IF NOT EXISTS productos (
     id BIGSERIAL PRIMARY KEY,
     nombre VARCHAR(120) NOT NULL,
@@ -13,6 +12,7 @@ CREATE TABLE IF NOT EXISTS productos (
     en_existencia BOOLEAN NOT NULL DEFAULT FALSE
 );
 
+--Tablas hijas por herencia de productos
 CREATE TABLE IF NOT EXISTS producto_termo (
     capacidad_ml INTEGER CHECK (capacidad_ml > 0),
     material VARCHAR(80)
@@ -37,6 +37,7 @@ CREATE TABLE IF NOT EXISTS producto_estetoscopios (
     )
 ) INHERITS (productos);
 
+--Resenias
 CREATE TABLE IF NOT EXISTS resenas (
     id BIGSERIAL PRIMARY KEY,
     fecha_resena DATE NOT NULL DEFAULT CURRENT_DATE,
@@ -56,6 +57,7 @@ CREATE TABLE IF NOT EXISTS resenas (
     )
 );
 
+--Mensajes de contacto 
 CREATE TABLE IF NOT EXISTS mensajes_contacto (
     id BIGSERIAL PRIMARY KEY,
     nombre VARCHAR(100) NOT NULL,
@@ -65,6 +67,7 @@ CREATE TABLE IF NOT EXISTS mensajes_contacto (
     creado_en TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
+--Reservas / pedidos 
 CREATE TABLE IF NOT EXISTS reservas (
     id BIGSERIAL PRIMARY KEY,
     codigo_reserva VARCHAR(32) NOT NULL UNIQUE,
@@ -91,6 +94,7 @@ CREATE TABLE IF NOT EXISTS reserva_items (
     cantidad INTEGER NOT NULL CHECK (cantidad > 0)
 );
 
+--Tablas de consentimiento de cookies
 CREATE TABLE IF NOT EXISTS consentimientos_cookies (
     id BIGSERIAL PRIMARY KEY,
     version_politica VARCHAR(32) NOT NULL,
@@ -101,6 +105,8 @@ CREATE TABLE IF NOT EXISTS consentimientos_cookies (
     creado_en TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
+
+--Indices de consulta y filtrado
 CREATE INDEX IF NOT EXISTS idx_productos_edicion_limitada
     ON productos (edicion_limitada, fecha_creacion DESC);
 

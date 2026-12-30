@@ -4,7 +4,7 @@ API REST con Express y PostgreSQL (`pg`), preparada para el esquema de Neon del 
 
 ## Configuración
 
-Crea `apps/back/.env` (no subas este archivo al repositorio):
+Copia `.env` a `apps/back/.env` y completa los valores localmente:
 
 ```env
 DATABASE_URL=postgresql://usuario:contraseña@host-neon/base?sslmode=require
@@ -13,7 +13,7 @@ FRONTEND_URL=http://localhost:5173
 ADMIN_TOKEN=define-un-token-largo-y-aleatorio
 ```
 
-`FRONTEND_URL` admite varios orígenes separados por comas. `ADMIN_TOKEN` protege las rutas administrativas. No se requiere modificar el frontend para validar la conexión a la base.
+`DATABASE_URL` debe ser la cadena de conexión PostgreSQL de Neon con SSL habilitado. `FRONTEND_URL` admite varios orígenes separados por comas. `ADMIN_TOKEN` protege las rutas administrativas y solo debe existir en este backend; nunca lo configures como variable `VITE_*`.
 
 ```sh
 cd apps/back
@@ -21,9 +21,11 @@ npm install
 npm run dev
 ```
 
-La comprobación de conexión está en `GET /api/db-check`; `GET /api/health` solo comprueba que la API responde.
+La comprobación de conexión está en `GET /api/db-check`; `GET /api/health` solo comprueba que la API responde. El frontend usa `http://localhost:4000/api` por omisión; para otra URL configura `VITE_API_URL` en `apps/front/.env` usando `../front/.env` como plantilla.
 
 `database/01_tablas.sql` documenta el esquema completo para una base nueva. No es una migración: `CREATE TABLE IF NOT EXISTS` no modifica tablas antiguas. La base Neon existente debe tener las columnas y restricciones indicadas en ese archivo antes de usar la API. No ejecutes semillas sobre la base existente sin revisar primero su contenido.
+
+El catálogo y las reseñas del frontend se obtienen mediante la API. La reserva de un producto se valida y guarda en PostgreSQL dentro de una transacción; el precio y el stock se toman de la base, no del navegador.
 
 ## Rutas
 

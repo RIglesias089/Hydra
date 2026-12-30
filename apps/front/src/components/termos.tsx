@@ -1,10 +1,9 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import '../style/termos.css';
 import Notfound from './notfound.tsx';
 import { Link } from 'react-router-dom';
-import { TERMOS_MOCK } from '../data/termos';
- 
-
+import { listarProductos } from '../api';
+import { adaptarTermo, type Termo } from '../data/termos';
 
 const normalizarTexto = (texto: string) =>
     texto
@@ -13,30 +12,62 @@ const normalizarTexto = (texto: string) =>
         .replace(/[\u0300-\u036f]/g, '')
         .trim();
 
+function mensajeError(error: unknown) {
+    return error instanceof Error ? error.message : 'Error desconocido al cargar los termos';
+}
+
 function Termos() {
+    const [productos, setProductos] = useState<Termo[]>([]);
+    const [cargando, setCargando] = useState(true);
+    const [error, setError] = useState('');
+    const [intento, setIntento] = useState(0);
     const [busqueda, setBusqueda] = useState('');
     const [marca, setMarca] = useState('Todas');
     const [capacidad, setCapacidad] = useState('Todas');
     const [color, setColor] = useState('Todos');
     const [soloLimitados, setSoloLimitados] = useState(false);
 
+    useEffect(() => {
+        const controller = new AbortController();
+        setCargando(true);
+        setError('');
+
+        listarProductos('tipo=termo&en_existencia=true', controller.signal)
+            .then((data) => setProductos(data.map(adaptarTermo)))
+            .catch((cause: unknown) => {
+                if (!controller.signal.aborted) setError(mensajeError(cause));
+            })
+            .finally(() => {
+                if (!controller.signal.aborted) setCargando(false);
+            });
+
+        return () => controller.abort();
+    }, [intento]);
+
     const marcas = useMemo(
-        () => ['Todas', ...Array.from(new Set(TERMOS_MOCK.map((t) => t.marca)))],
-        []
+        () => ['Todas', ...Array.from(new Set(productos.map((t) => t.marca)))],
+        [productos]
     );
     const capacidades = useMemo(
         () => [
             'Todas',
-            ...Array.from(new Set(TERMOS_MOCK.map((t) => String(t.capacidadOz)))),
+            ...Array.from(
+                new Set(
+                    productos
+                        .map((t) => t.capacidadOz)
+                        .filter((value): value is number => value !== null)
+                        .map(String)
+                )
+            ),
         ],
-        []
+        [productos]
     );
     const colores = useMemo(() => {
-        const lista = TERMOS_MOCK.flatMap((t) => t.color)
+        const lista = productos.flatMap((t) => t.color)
             .map((c) => c.trim())
             .filter(Boolean);
         return ['Todos', ...Array.from(new Set(lista))];
-    }, []);
+    }, [productos]);
 
     const hayFiltrosActivos =
         busqueda.trim() !== '' ||
@@ -56,10 +87,10 @@ function Termos() {
     const filtrados = useMemo(() => {
         const termino = normalizarTexto(busqueda);
 
-        return TERMOS_MOCK.filter((item) => {
+        return productos.filter((item) => {
             const coloresLimpiados = item.color.map((c) => c.trim()).filter(Boolean);
             const textoProducto = normalizarTexto(
-                `${item.nombre} ${item.marca} ${coloresLimpiados.join(' ')} ${item.capacidadOz} oz`
+                `${item.nombre} ${item.marca} ${item.material ?? ''} ${coloresLimpiados.join(' ')} ${item.capacidadOz ?? ''} oz`
             );
             const okBusqueda = !termino || textoProducto.includes(termino);
             const okMarca = marca === 'Todas' || item.marca === marca;
@@ -70,7 +101,7 @@ function Termos() {
 
             return okBusqueda && okMarca && okCapacidad && okColor && okLimitado;
         });
-    }, [busqueda, marca, capacidad, color, soloLimitados]);
+    }, [productos, busqueda, marca, capacidad, color, soloLimitados]);
 
     const formatPrecio = (precio: number) =>
         `$${precio.toLocaleString('es-MX')}`;
@@ -92,8 +123,7 @@ function Termos() {
                         <span className="termos-index">01 / STANLEY Y OWALA</span>
                     </div>
                     <p className="termos-subtitle">
-                        Hidrátate a tu ritmo. Explora colores de temporada y favoritos
-                        permanentes.
+                        Hidrátate a tu ritmo. Explora modelos y materiales disponibles.
                     </p>
                 </div>
             </header>
@@ -107,7 +137,7 @@ function Termos() {
                                 className="termos-search-input"
                                 value={busqueda}
                                 onChange={(e) => setBusqueda(e.target.value)}
-                                placeholder="Buscar termo, color o oz..."
+                                placeholder="Buscar termo, marca o capacidad..."
                                 aria-label="Buscar termos por texto"
                             />
                             {busqueda && (
@@ -155,6 +185,7 @@ function Termos() {
                             value={color}
                             onChange={(e) => setColor(e.target.value)}
                             aria-label="Filtrar por color"
+                            disabled={colores.length === 1}
                         >
                             {colores.map((col) => (
                                 <option key={col} value={col}>
@@ -183,12 +214,20 @@ function Termos() {
                     </div>
 
                     <span className="termos-count">
-                        {filtrados.length}{' '}
-                        {filtrados.length === 1 ? 'producto' : 'productos'}
+                        {cargando ? 'Cargando...' : `${filtrados.length} ${filtrados.length === 1 ? 'producto' : 'productos'}`}
                     </span>
                 </div>
 
-                {filtrados.length === 0 ? (
+                {error ? (
+                    <div role="alert">
+                        <p>No se pudo cargar el catálogo: {error}</p>
+                        <button type="button" onClick={() => setIntento((value) => value + 1)}>
+                            Reintentar
+                        </button>
+                    </div>
+                ) : cargando ? (
+                    <p role="status">Cargando termos disponibles...</p>
+                ) : filtrados.length === 0 ? (
                     <Notfound limpiarFiltros={limpiarFiltros} />
                 ) : (
                     <div className="termos-grid">
@@ -198,29 +237,32 @@ function Termos() {
                                 .filter(Boolean);
 
                             return (
-                                    <Link key={item.id} to={`/products/${item.id}`} className="termo-card">
-                                        <div className="termo-media">
-                                            {item.edicionLimitada && (
-                                                <span className="termo-badge termo-badge--limited">
-                                                    Limitado
-                                                </span>
-                                            )}
-                                            <img
-                                                src={item.imagen}
-                                                alt={item.alt}
-                                                className="termo-image"
-                                            />
-                                        </div>
+                                <Link key={item.id} to={`/products/${item.id}`} className="termo-card">
+                                    <div className="termo-media">
+                                        {item.edicionLimitada && (
+                                            <span className="termo-badge termo-badge--limited">
+                                                Limitado
+                                            </span>
+                                        )}
+                                        <img
+                                            src={item.imagen}
+                                            alt={item.alt}
+                                            className="termo-image"
+                                        />
+                                    </div>
 
-                                        <div className="termo-body">
-                                            <span className="termo-oz">{item.capacidadOz} OZ</span>
-                                            <div className="termo-row">
-                                                <h3 className="termo-name">{item.nombre}</h3>
-                                                <span className="termo-price">
-                                                    {formatPrecio(item.precio)}
-                                                </span>
-                                            </div>
-                                            <div className="termo-row termo-bottom-row">
+                                    <div className="termo-body">
+                                        <span className="termo-oz">
+                                            {item.capacidadOz ? `${item.capacidadOz} OZ` : 'CAPACIDAD NO INDICADA'}
+                                        </span>
+                                        <div className="termo-row">
+                                            <h3 className="termo-name">{item.nombre}</h3>
+                                            <span className="termo-price">
+                                                {formatPrecio(item.precio)}
+                                            </span>
+                                        </div>
+                                        <div className="termo-row termo-bottom-row">
+                                            {etiquetasColor.length > 0 ? (
                                                 <div className="termo-color-wrapper">
                                                     <span className="termo-color-dots">
                                                         {item.colorHex.map((hex, index) => (
@@ -232,17 +274,21 @@ function Termos() {
                                                         ))}
                                                     </span>
                                                     <span className="termo-color-tooltip" role="tooltip">
-                                                        {etiquetasColor.length > 0 ? etiquetasColor.join(' / ') : 'Multicolor'}
+                                                        {etiquetasColor.join(' / ')}
                                                     </span>
                                                 </div>
+                                            ) : (
+                                                <span className="termo-color">
+                                                    {item.material ?? 'Material no indicado'}
+                                                </span>
+                                            )}
 
-                                                <Link to={`/products/${item.id}`} className="termo-link">
-                                                    Ver producto <span aria-hidden="true">↗</span>
-                                                </Link>
-                                            </div>
+                                            <span className="termo-link">
+                                                Ver producto <span aria-hidden="true">↗</span>
+                                            </span>
                                         </div>
-                                    </Link>
-            
+                                    </div>
+                                </Link>
                             );
                         })}
                     </div>
