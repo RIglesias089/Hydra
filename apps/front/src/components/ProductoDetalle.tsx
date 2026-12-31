@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import '../style/producto-detalle.css';
-import { crearReserva, obtenerProducto } from '../api';
+import { crearReserva, listarProductos, type ApiProducto } from '../api';
 import { adaptarTermo, type Termo } from '../data/termos';
 import Notfound from './notfound.tsx';
 
@@ -21,6 +21,7 @@ function ProductoDetalle() {
   const [reservaError, setReservaError] = useState('');
   const [reservaConfirmada, setReservaConfirmada] = useState('');
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const [opcionesCapacidad, setOpcionesCapacidad] = useState<ApiProducto[]>([]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -31,16 +32,34 @@ function ProductoDetalle() {
     setVistaActiva('principal');
     setReservaConfirmada('');
 
-    obtenerProducto(id, controller.signal)
-      .then((data) => setProducto(adaptarTermo(data)))
-      .catch((cause: unknown) => {
-        if (!controller.signal.aborted) setError(mensajeError(cause));
-      })
-      .finally(() => {
-        if (!controller.signal.aborted) setCargando(false);
-      });
+    listarProductos('tipo=termo', controller.signal)
+  .then((productos) => {
+    const actual = productos.find((p) => String(p.id) === id);
+    if (!actual) throw new Error('No se encontró el producto');
 
-    return () => controller.abort();
+    const ordenados = productos
+      .filter((p) => p.capacidad_ml != null)
+      .sort(
+        (a, b) =>
+          Number(b.en_existencia) - Number(a.en_existencia) ||
+          Number(b.stock) - Number(a.stock)
+      );
+
+    const porOnzas = new Map<number, ApiProducto>();
+    for (const opcion of ordenados) {
+      const onzas = Math.round(Number(opcion.capacidad_ml) / 29.5735);
+      if (!porOnzas.has(onzas)) porOnzas.set(onzas, opcion);
+    }
+
+    setOpcionesCapacidad([...porOnzas.values()]);
+    setProducto(adaptarTermo(actual));
+  })
+  .catch((cause: unknown) => {
+    if (!controller.signal.aborted) setError(mensajeError(cause));
+  })
+  .finally(() => {
+    if (!controller.signal.aborted) setCargando(false);
+  });
   }, [id]);
 
   useEffect(() => {
@@ -196,6 +215,32 @@ function ProductoDetalle() {
 
             <p className="pd-description">
               {producto.descripcion ?? `Termo ${producto.marca}.`}
+              <div className="pd-variants">
+  <p className="pd-variants-label">
+    Capacidad: <strong>{producto.capacidadOz ?? '—'} oz</strong>
+  </p>
+
+  <div className="pd-color-options" role="radiogroup" aria-label="Capacidad">
+    {opcionesCapacidad.map((opcion) => {
+      const onzas = Math.round(Number(opcion.capacidad_ml) / 29.5735);
+      const seleccionado = producto.capacidadOz === onzas;
+
+      return (
+        <button
+          key={`${opcion.id}-${onzas}`}
+          type="button"
+          role="radio"
+          aria-checked={seleccionado}
+          disabled={!opcion.en_existencia || Number(opcion.stock) < 1}
+          className={`pd-color-chip ${seleccionado ? 'is-active' : ''}`}
+          onClick={() => setProducto(adaptarTermo(opcion))}
+        >
+          {onzas} oz
+        </button>
+      );
+    })}
+  </div>
+</div>
             </p>
 
             <hr className="pd-divider" />
