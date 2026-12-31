@@ -219,9 +219,9 @@ function Termos() {
                 </div>
 
                 {error ? (
-                    <div role="alert">
+                    <div role="alert" className='empty'>
                         <p>No se pudo cargar el catálogo: {error}</p>
-                        <button type="button" onClick={() => setIntento((value) => value + 1)}>
+                        <button type="button" className='termos-clear-btn' onClick={() => setIntento((value) => value + 1)}>
                             Reintentar
                         </button>
                     </div>
