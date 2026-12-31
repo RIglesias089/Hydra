@@ -6,6 +6,21 @@
   border-top: 1px solid #ebe6df;
 }
 
+.review-rating {
+  display: flex;
+  gap: 3px;
+  font-size: 20px;
+  line-height: 1;
+}
+
+.star {
+  color: #d4cdc3;
+}
+
+.star.filled {
+  color: #d4a72c;
+}
+
 .reviews-header {
   display: flex;
   justify-content: space-between;
@@ -69,7 +84,8 @@
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
-  scrollbar-width: none; /* Firefox */
+  scrollbar-width: none;
+  /* Firefox */
 
   /* Espacio para que el hover y la sombra no se recorten */
   padding: 12px 16px 28px;
@@ -77,11 +93,13 @@
 }
 
 .reviews-track::-webkit-scrollbar {
-  display: none; /* Chrome / Safari */
+  display: none;
+  /* Chrome / Safari */
 }
 
 .review-card {
-  flex: 0 0 calc((100% - 32px) / 3); /* 3 tarjetas visibles en escritorio */
+  flex: 0 0 calc((100% - 32px) / 3);
+  /* 3 tarjetas visibles en escritorio */
   scroll-snap-align: start;
   display: flex;
   flex-direction: column;
@@ -95,7 +113,7 @@
 
 }
 
-.review-card:hover{
+.review-card:hover {
   transform: translateY(-2px);
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
 }

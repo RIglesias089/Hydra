@@ -74,7 +74,21 @@ function Reviews() {
             <article key={item.id} className="review-card">
               <h3 className="review-product">{item.objetivo_nombre}</h3>
               <p className="review-text">{item.comentario}</p>
-              <p className="review-text">Calificación: {item.calificacion}/5</p>
+              <div
+                className="review-rating"
+                role="img"
+                aria-label={`${item.calificacion} de 5 estrellas`}
+              >
+                {[1, 2, 3, 4, 5].map((estrella) => (
+                  <span
+                    key={estrella}
+                    className={estrella <= item.calificacion ? 'star filled' : 'star'}
+                    aria-hidden="true"
+                  >
+                    ★
+                  </span>
+                ))}
+              </div>
             </article>
           ))
         )}
