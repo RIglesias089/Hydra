@@ -226,7 +226,7 @@ function Termos() {
                         </button>
                     </div>
                 ) : cargando ? (
-                    <p role="status">Cargando termos disponibles...</p>
+                    <p role="status" className='empty'>Cargando termos disponibles...</p>
                 ) : filtrados.length === 0 ? (
                     <Notfound limpiarFiltros={limpiarFiltros} />
                 ) : (
