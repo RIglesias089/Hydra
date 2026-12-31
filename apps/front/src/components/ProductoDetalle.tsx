@@ -100,7 +100,7 @@ function ProductoDetalle() {
   };
 
   if (cargando) {
-    return <main className="pd-page" role="status">Cargando producto...</main>;
+    return <main className="empty" role="status">Cargando producto...</main>;
   }
 
   if (error) {
